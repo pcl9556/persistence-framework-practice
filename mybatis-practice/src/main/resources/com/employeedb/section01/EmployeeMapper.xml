@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.employeedb.section01.EmployeeMapper">
+
+    <!-- 충돌 방지용 별칭 컬럼으로 깔끔 매핑 -->
+    <resultMap id="empMap" type="com.employeedb.section01.EmployeeDTO">
+        <id     property="empId"    column="EMP_ID"/>
+        <result property="empName"  column="EMP_NAME"/>
+        <result property="empNo"    column="EMP_NO"/>
+        <result property="email"    column="EMAIL"/>
+        <result property="phone"    column="PHONE"/>
+        <result property="deptCode" column="DEPT_CODE"/>
+        <result property="jobCode"  column="JOB_CODE"/>
+        <result property="salary"   column="SALARY"/>
+        <result property="bonus"    column="BONUS"/>
+        <result property="managerId" column="MANAGER_ID"/>
+        <result property="hireDate" column="HIRE_DATE"/>
+        <result property="entDate"  column="ENT_DATE"/>
+        <result property="entYn"    column="ENT_YN"/>
+
+        <association property="department" javaType="com.employeedb.section01.DepartmentDTO">
+            <id     property="deptId"     column="D_DEPT_ID"/>
+            <result property="deptTitle"  column="D_DEPT_TITLE"/>
+            <result property="locationId" column="D_LOCATION_ID"/>
+        </association>
+
+        <association property="job" javaType="com.employeedb.section01.JobDTO">
+            <id     property="jobCode" column="J_JOB_CODE"/>
+            <result property="jobName" column="J_JOB_NAME"/>
+        </association>
+    </resultMap>
+
+    <select id="getAll" resultMap="empMap">
+        SELECT
+        e.EMP_ID, e.EMP_NAME, e.EMP_NO, e.EMAIL, e.PHONE,
+        e.DEPT_CODE, e.JOB_CODE, e.SALARY, e.BONUS, e.MANAGER_ID,
+        e.HIRE_DATE, e.ENT_DATE, e.ENT_YN,
+        d.DEPT_ID      AS D_DEPT_ID,
+        d.DEPT_TITLE   AS D_DEPT_TITLE,
+        d.LOCATION_ID  AS D_LOCATION_ID,
+        j.JOB_CODE     AS J_JOB_CODE,
+        j.JOB_NAME     AS J_JOB_NAME
+        FROM EMPLOYEE e
+        LEFT JOIN DEPARTMENT d ON e.DEPT_CODE = d.DEPT_ID
+        LEFT JOIN JOB j        ON e.JOB_CODE  = j.JOB_CODE
+        ORDER BY e.EMP_ID
+    </select>
+
+</mapper>
