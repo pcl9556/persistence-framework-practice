@@ -19,11 +19,25 @@ public class EmployeeService {
         }
     }
 
-    public void ping() {
+    public void showOne(String empId) {
         SqlSession session = Template.getFactory().openSession();
         try {
             EmployeeMapper mapper = session.getMapper(EmployeeMapper.class);
-            System.out.println("ping = " + mapper.ping());
+            EmployeeDTO e = mapper.getOne(empId);
+            if (e == null) System.out.println("해당 사번 없음: " + empId);
+            else System.out.println(e);   // DTO의 toString() 사용
+        } finally {
+            session.close();
+        }
+    }
+
+    // 총 인원 수
+    public void showCount() {
+        SqlSession session = Template.getFactory().openSession();
+        try {
+            EmployeeMapper mapper = session.getMapper(EmployeeMapper.class);
+            int cnt = mapper.count();
+            System.out.println("총 인원 수: " + cnt);
         } finally {
             session.close();
         }

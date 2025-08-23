@@ -49,6 +49,27 @@
         ORDER BY e.EMP_ID
     </select>
 
-    <!-- 환경 점검 -->
-    <select id="ping" resultType="int">SELECT 1</select>
+    <!-- 사번 단건 조회 -->
+    <select id="getOne" parameterType="string" resultMap="empMap">
+        SELECT
+        e.EMP_ID, e.EMP_NAME, e.EMP_NO, e.EMAIL, e.PHONE,
+        e.DEPT_CODE, e.JOB_CODE, e.SALARY, e.BONUS, e.MANAGER_ID,
+        e.HIRE_DATE, e.ENT_DATE, e.ENT_YN,
+        d.DEPT_ID      AS D_DEPT_ID,
+        d.DEPT_TITLE   AS D_DEPT_TITLE,
+        d.LOCATION_ID  AS D_LOCATION_ID,
+        j.JOB_CODE     AS J_JOB_CODE,
+        j.JOB_NAME     AS J_JOB_NAME
+        FROM EMPLOYEE e
+        LEFT JOIN DEPARTMENT d ON e.DEPT_CODE = d.DEPT_ID
+        LEFT JOIN JOB j        ON e.JOB_CODE  = j.JOB_CODE
+        WHERE e.EMP_ID = #{empId}
+    </select>
+
+    <!-- 총 인원 수 -->
+    <select id="count" resultType="int">
+        SELECT COUNT(*) FROM EMPLOYEE
+    </select>
+
+
 </mapper>

@@ -17,7 +17,6 @@
         </environment>
     </environments>
 
-    <!-- 학원에서 한 것처럼 package 스캔: 인터페이스 + 동일 namespace XML 자동 바인딩 -->
     <mappers>
         <package name="com.employeedb.section01"/>
     </mappers>

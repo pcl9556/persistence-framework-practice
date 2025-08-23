@@ -5,6 +5,7 @@ import java.util.List;
 public interface EmployeeMapper {
     List<EmployeeDTO> getAll();
 
-    int ping();
+    EmployeeDTO getOne(String empId);
+    int count();
 }
 
